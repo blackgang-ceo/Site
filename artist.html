@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLACKGANG — Recording Artist</title>
+<meta name="description" content="BLACKGANG — recording artist. New album, tour dates, videos, and booking.">
+<meta name="theme-color" content="#0E0D0C">
+<meta property="og:title" content="BLACKGANG — Recording Artist">
+<meta property="og:description" content="New album, tour dates, videos, and booking.">
+<meta property="og:type" content="music.musician">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0D0C; --panel:#18150F; --panel-raised:#221C14; --line:#3A3226;
+    --gold:#D4A72C; --gold-bright:#F2C94C; --crimson:#9B3A3A;
+    --text:#EFE7D8; --text-muted:#948C7C;
+    --font-display:'Oswald',sans-serif; --font-body:'Barlow',sans-serif;
+    --radius:3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:78px;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-body);-webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  button{font-family:var(--font-body);cursor:pointer;}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+  .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+  /* ---------- type ---------- */
+  .eyebrow{
+    font-family:var(--font-display);font-weight:600;font-size:11px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  }
+  h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;margin:0;line-height:1.05;}
+  h2{font-size:clamp(26px,4.4vw,40px);text-transform:uppercase;}
+  h3{font-size:18px;}
+  .section{padding:64px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;}
+  .section-head p{margin:6px 0 0;color:var(--text-muted);font-size:14px;max-width:56ch;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-size:13px;font-weight:600;line-height:1;
+    padding:13px 20px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--panel-raised);color:var(--text);
+    text-decoration:none;white-space:nowrap;
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .08s ease;
+  }
+  .btn:hover{background:#2b2318;border-color:#54472f;}
+  .btn:active{transform:translateY(1px);}
+  .btn-solid{background:var(--gold);border-color:var(--gold);color:var(--bg);}
+  .btn-solid:hover{background:var(--gold-bright);border-color:var(--gold-bright);}
+  .btn-ghost{background:transparent;}
+  .btn-sm{padding:9px 14px;font-size:12px;}
+
+  /* ---------- nav ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,13,12,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px;}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;}
+  .brand-mark{
+    flex:0 0 auto;font-family:var(--font-display);font-weight:700;font-size:13px;
+    letter-spacing:.04em;color:var(--bg);background:var(--gold);padding:6px 8px;border-radius:2px;
+  }
+  .brand-name{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .nav{display:flex;align-items:center;gap:26px;}
+  .nav a{
+    font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text-muted);text-decoration:none;
+  }
+  .nav a:hover{color:var(--text);}
+  .nav-toggle{display:none;background:transparent;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);padding:9px 11px;}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 460px at 78% 12%, rgba(212,167,44,.18), transparent 62%),
+      radial-gradient(700px 420px at 10% 92%, rgba(155,58,58,.16), transparent 68%);
+    pointer-events:none;
+  }
+  .hero .wrap{
+    position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:44px;align-items:center;padding:64px 20px 72px;
+  }
+  .hero h1{font-size:clamp(46px,9vw,104px);line-height:.88;text-transform:uppercase;}
+  .hero h1 .accent{color:var(--gold);}
+  .hero-tag{
+    margin:18px 0 0;font-size:clamp(15px,2vw,18px);color:var(--text);max-width:44ch;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);}
+  .hero-meta span{display:flex;align-items:center;gap:8px;}
+  .hero-meta span::before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%;flex:0 0 auto;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+
+  .portrait{
+    position:relative;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(160deg,var(--panel-raised),var(--panel));
+    aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;
+  }
+  .portrait::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg,rgba(212,167,44,.06) 0 2px,transparent 2px 9px);
+    pointer-events:none;
+  }
+  .portrait-label{
+    position:relative;text-align:center;padding:22px;
+  }
+  .portrait-label strong{
+    display:block;font-family:var(--font-display);font-size:clamp(28px,4vw,44px);
+    letter-spacing:.16em;text-transform:uppercase;color:var(--gold);
+  }
+  .portrait-label span{display:block;margin-top:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);}
+
+  /* ---------- release / tracks ---------- */
+  .release{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start;}
+  .cover{
+    border:1px solid var(--line);border-radius:var(--radius);aspect-ratio:1/1;overflow:hidden;
+    background:radial-gradient(120% 120% at 22% 18%, rgba(212,167,44,.36), rgba(14,13,12,.9) 62%),var(--panel);
+    display:grid;place-items:center;padding:20px;text-align:center;
+  }
+  .cover strong{font-family:var(--font-display);font-size:clamp(22px,3.4vw,34px);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-bright);}
+  .cover small{display:block;margin-top:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);}
+  .release-info h3{font-size:clamp(22px,3vw,30px);text-transform:uppercase;}
+  .release-info .year{margin:8px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);}
+  .release-info .blurb{margin:14px 0 0;color:var(--text-muted);font-size:15px;}
+
+  .tracks{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line);}
+  .track{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);}
+  .track-num{width:26px;flex:0 0 auto;font-family:var(--font-display);font-size:13px;color:var(--text-muted);}
+  .track-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .track-dur{flex:0 0 auto;font-size:13px;color:var(--text-muted);font-variant-numeric:tabular-nums;}
+  .track-play{
+    flex:0 0 auto;width:32px;height:32px;display:grid;place-items:center;
+    border:1px solid var(--line);border-radius:50%;background:var(--panel-raised);color:var(--gold);
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .track-play:hover{background:var(--gold);border-color:var(--gold);color:var(--bg);}
+  .track-play svg{width:11px;height:11px;fill:currentColor;}
+
+  /* ---------- video ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .card:hover{border-color:#54472f;transform:translateY(-2px);}
+  .thumb{
+    position:relative;aspect-ratio:16/9;display:grid;place-items:center;
+    background:radial-gradient(90% 90% at 30% 20%, rgba(155,58,58,.28), rgba(14,13,12,.92) 70%),var(--panel-raised);
+    border-bottom:1px solid var(--line);
+  }
+  .thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(239,231,216,.03) 0 1px,transparent 1px 4px);}
+  .thumb-play{
+    position:relative;width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(212,167,44,.92);color:var(--bg);
+  }
+  .thumb-play svg{width:16px;height:16px;fill:currentColor;}
+  .card-body{padding:16px;display:flex;flex-direction:column;gap:6px;}
+  .card-body h3{text-transform:uppercase;letter-spacing:.04em;font-size:16px;}
+  .card-body p{margin:0;font-size:13px;color:var(--text-muted);}
+
+  /* ---------- tour ---------- */
+  .tour{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);}
+  .date{
+    display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;align-items:center;
+    padding:18px 4px;border-bottom:1px solid var(--line);
+  }
+  .date-when{font-family:var(--font-display);font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);}
+  .date-when small{display:block;font-family:var(--font-body);font-size:12px;letter-spacing:.1em;color:var(--text-muted);}
+  .date-venue{min-width:0;}
+  .date-venue strong{display:block;font-size:16px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;}
+  .date-venue span{font-size:13px;color:var(--text-muted);}
+  .date .btn{min-width:104px;}
+  .sold-out{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);border:1px dashed var(--line);padding:9px 14px;border-radius:var(--radius);text-align:center;}
+
+  /* ---------- about / press ---------- */
+  .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start;}
+  .about p{margin:0 0 14px;color:var(--text-muted);font-size:15px;}
+  .about p strong{color:var(--text);font-weight:600;}
+  .press{border-left:2px solid var(--gold);padding:6px 0 6px 18px;}
+  .press blockquote{margin:0 0 20px;font-size:16px;color:var(--text);}
+  .press cite{display:block;margin-top:8px;font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);}
+
+  /* ---------- booking ---------- */
+  .booking{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(150deg,var(--panel-raised),var(--panel));
+    padding:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;
+  }
+  .booking p{margin:8px 0 0;color:var(--text-muted);font-size:14px;max-width:52ch;}
+  .socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .socials a{
+    font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);
+    color:var(--text-muted);transition:color .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .socials a:hover{color:var(--gold);border-color:var(--gold);background:rgba(212,167,44,.08);}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--panel);}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:18px 20px;font-size:12px;color:var(--text-muted);}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:880px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding:40px 20px 56px;}
+    .portrait{max-width:340px;aspect-ratio:1/1;}
+    .release,.about{grid-template-columns:1fr;}
+    .cover{max-width:300px;}
+    .booking{grid-template-columns:1fr;}
+    .section{padding:52px 0;}
+  }
+  @media (max-width:720px){
+    .nav-toggle{display:block;}
+    .nav{
+      position:absolute;top:66px;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:0;
+      background:var(--panel);border-bottom:1px solid var(--line);
+      padding:6px 20px 12px;display:none;
+    }
+    .nav a{padding:13px 0;border-bottom:1px solid var(--line);}
+    .nav.open{display:flex;}
+    .date{grid-template-columns:1fr;gap:10px;padding:16px 4px;}
+    .date .btn,.sold-out{justify-self:start;}
+    .section-head{margin-bottom:22px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none!important;animation:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<a class="sr-only" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="BLACKGANG home">
+      <span class="brand-mark">BG</span>
+      <span class="brand-name">Blackgang</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+      <span class="sr-only">Toggle navigation</span>☰
+    </button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#music">Music</a>
+      <a href="#videos">Videos</a>
+      <a href="#tour">Tour</a>
+      <a href="#about">About</a>
+      <a class="btn btn-solid btn-sm" href="#booking">Book</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Recording artist · Check Chasing Empire LLC</p>
+        <h1>Black<br><span class="accent">Gang</span></h1>
+        <p class="hero-tag">Low-end heavy records about pressure, patience and the payoff. New album <em>Midnight Ledger</em> out now.</p>
+        <div class="hero-meta">
+          <span>Hip-Hop / Trap</span>
+          <span>Atlanta, GA</span>
+          <span>Since 2016</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#music">Listen to the album</a>
+          <a class="btn btn-ghost" href="#tour">See tour dates</a>
+        </div>
+      </div>
+
+      <div class="portrait" role="img" aria-label="Artist promotional portrait">
+        <div class="portrait-label">
+          <strong>BG</strong>
+          <span>Midnight Ledger · 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUSIC ===== -->
+  <section class="section" id="music">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Latest release</p>
+          <h2>Midnight Ledger</h2>
+        </div>
+        <p>Ten tracks recorded across Atlanta and Memphis. Mixed in-house, mastered at −10 LUFS for streaming.</p>
+      </div>
+
+      <div class="release">
+        <div class="cover">
+          <div>
+            <strong>Midnight<br>Ledger</strong>
+            <small>Blackgang · LP</small>
+          </div>
+        </div>
+
+        <div class="release-info">
+          <h3>Midnight Ledger</h3>
+          <p class="year">Album · 2026 · Check Chasing Empire</p>
+          <p class="blurb">A record built on restraint: sparse drums, long bass notes, and verses that count every dollar twice.</p>
+
+          <ul class="tracks">
+            <li class="track">
+              <span class="track-num">01</span>
+              <span class="track-name">Cold Count</span>
+              <button class="track-play" type="button" aria-label="Play Cold Count">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              </button>
+              <span class="track-dur">2:48</span>
+            </li>
+            <li class="track">
+              <span class="track-num">02</span>
+              <span class="track-name">Midnight Ledger</span>
+              <button class="track-play" type="button" aria-label="Play Midnight Ledger">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              </button>
+              <span class="track-dur">3:12</span>
+            </li>
+            <li class="track">
+              <span class="track-num">03</span>
+              <span class="track-name">Slow Pressure</span>
+              <button class="track-play" type="button" aria-label="Play Slow Pressure">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              </button>
+              <span class="track-dur">3:04</span>
+            </li>
+            <li class="track">
+              <span class="track-num">04</span>
+              <span class="track-name">No Advance</span>
+              <button class="track-play" type="button" aria-label="Play No Advance">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              </button>
+              <span class="track-dur">2:36</span>
+            </li>
+            <li class="track">
+              <span class="track-num">05</span>
+              <span class="track-name">Tally Marks</span>
+              <button class="track-play" type="button" aria-label="Play Tally Marks">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+              </button>
+              <span class="track-dur">3:31</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#music">Stream / download</a>
+            <a class="btn btn-ghost" href="#booking">Request press kit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEOS ===== -->
+  <section class="section" id="videos">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Visuals</p>
+          <h2>Videos</h2>
+        </div>
+        <p>Shot on location in Atlanta, Memphis and Houston.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="thumb">
+            <span class="thumb-play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>Midnight Ledger</h3>
+            <p>Official video · 4:02</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <span class="thumb-play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>Cold Count</h3>
+            <p>Visualizer · 2:51</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb">
+            <span class="thumb-play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg></span>
+          </div>
+          <div class="card-body">
+            <h3>Slow Pressure</h3>
+            <p>Live session · 3:18</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOUR ===== -->
+  <section class="section" id="tour">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">On the road</p>
+          <h2>Tour Dates</h2>
+        </div>
+        <p>Midnight Ledger Tour 2026. More dates announced as they confirm.</p>
+      </div>
+
+      <ul class="tour">
+        <li class="date">
+          <div class="date-when">Mar 14<small>2026 · Fri</small></div>
+          <div class="date-venue">
+            <strong>The Tabernacle</strong>
+            <span>Atlanta, GA</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#booking">Tickets</a>
+        </li>
+        <li class="date">
+          <div class="date-when">Mar 21<small>2026 · Fri</small></div>
+          <div class="date-venue">
+            <strong>Minglewood Hall</strong>
+            <span>Memphis, TN</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#booking">Tickets</a>
+        </li>
+        <li class="date">
+          <div class="date-when">Apr 04<small>2026 · Sat</small></div>
+          <div class="date-venue">
+            <strong>White Oak Music Hall</strong>
+            <span>Houston, TX</span>
+          </div>
+          <span class="sold-out">Sold out</span>
+        </li>
+        <li class="date">
+          <div class="date-when">Apr 18<small>2026 · Sat</small></div>
+          <div class="date-venue">
+            <strong>The Fillmore</strong>
+            <span>Charlotte, NC</span>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="#booking">Tickets</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The artist</p>
+          <h2>About</h2>
+        </div>
+      </div>
+
+      <div class="about">
+        <div>
+          <p><strong>Blackgang</strong> is a recording artist and songwriter from Atlanta, Georgia. He started tracking verses on a borrowed interface in 2016 and has released independently ever since, through his own label Check Chasing Empire LLC.</p>
+          <p>His sound is deliberate — long bass notes, restrained drums, and verses that read like a ledger. Three EPs and one full-length later, the catalogue has passed five million streams without a major-label deal.</p>
+          <p>He records, mixes and masters in-house. The same chain that shapes his records powers the one-click mastering tool on this site.</p>
+        </div>
+
+        <div class="press">
+          <blockquote>“The most patient voice in Atlanta rap. He lets a beat breathe, then moves it a foot.”
+            <cite>— Southside Sound</cite>
+          </blockquote>
+          <blockquote>“Midnight Ledger is a masterclass in doing more with less.”
+            <cite>— The Press Row</cite>
+          </blockquote>
+          <blockquote>“A genuinely independent catalogue that sounds like a major one.”
+            <cite>— Low End Weekly</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKING ===== -->
+  <section class="section" id="booking">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <p class="eyebrow">Booking &amp; press</p>
+          <h2>Let's work</h2>
+          <p>For features, shows, sync licensing and press requests, reach the team at Check Chasing Empire LLC.</p>
+          <div class="socials">
+            <a href="#booking">Instagram</a>
+            <a href="#booking">YouTube</a>
+            <a href="#booking">Spotify</a>
+            <a href="#booking">Apple Music</a>
+            <a href="#booking">SoundCloud</a>
+          </div>
+        </div>
+        <a class="btn btn-solid" href="#booking">Contact the team</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 CHECK CHASING EMPIRE LLC. All rights reserved.</span>
+    <span>blackgang · recording artist</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation toggle
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('nav');
+  toggle.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  // Close the menu after picking a destination on small screens
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  // Track play buttons: placeholder audio hook, keeps the UI responsive
+  document.querySelectorAll('.track-play').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var playing = btn.getAttribute('data-playing') === 'true';
+      var title = btn.closest('.track').querySelector('.track-name').textContent.trim();
+      btn.setAttribute('data-playing', playing ? 'false' : 'true');
+      btn.setAttribute('aria-label', (playing ? 'Play ' : 'Pause ') + title);
+    });
+  });
+</script>
+</body>
+</html>
